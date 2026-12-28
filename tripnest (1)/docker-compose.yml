@@ -1,0 +1,12 @@
+services:
+  tripnest:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: lets the planner use an LLM to read sentences (rules are used if empty)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - tripnest-data:/data
+volumes:
+  tripnest-data:
